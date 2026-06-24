@@ -1,5 +1,6 @@
 package com.mohnish.bfhl.controller;
-
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
 import com.mohnish.bfhl.dto.BFHLRequest;
 import com.mohnish.bfhl.dto.BFHLResponse;
 import com.mohnish.bfhl.service.BFHLService;
@@ -23,5 +24,9 @@ public class BFHLController {
         return ResponseEntity.ok(
                 bfhlService.processData(request)
         );
+    }
+    @GetMapping("/health")
+    public String health() {
+        return "OK";
     }
 }
